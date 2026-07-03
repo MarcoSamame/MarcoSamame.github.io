@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Samamé · Project Manager PMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12161a;
+    --surface:#191f26;
+    --surface-2:#1e252d;
+    --line:#2e3a44;
+    --line-soft:#232b33;
+    --text:#e9e6dd;
+    --text-dim:#8b96a0;
+    --accent:#e2a03f;
+    --accent-2:#5b8a9a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      linear-gradient(var(--bg), var(--bg)),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line-soft) 39px, var(--line-soft) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line-soft) 39px, var(--line-soft) 40px);
+    background-blend-mode: normal;
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+  }
+  a{color:var(--accent); text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .topbar .id{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; color:var(--text-dim);}
+  .topbar nav a{margin-left:22px; font-size:13px; color:var(--text-dim); font-family:'IBM Plex Mono', monospace; letter-spacing:.03em;}
+  .topbar nav a:hover{color:var(--accent);}
+
+  /* ---------- hero / title block ---------- */
+  .hero{padding:64px 0 40px;}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.15em; color:var(--accent); text-transform:uppercase; margin-bottom:14px;}
+  h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1.05; letter-spacing:-0.01em;}
+  .role{font-size:19px; color:var(--text-dim); margin-top:14px; max-width:560px;}
+
+  .titleblock{
+    margin-top:44px;
+    border:1px solid var(--line);
+    background:var(--surface);
+  }
+  .titleblock-row{display:grid; grid-template-columns:repeat(4, 1fr);}
+  .tb-cell{
+    border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .titleblock-row .tb-cell:last-child{border-right:none;}
+  .tb-cell .k{font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.1em; color:var(--text-dim); text-transform:uppercase;}
+  .tb-cell .v{font-family:'IBM Plex Mono', monospace; font-size:14px; margin-top:6px; color:var(--text);}
+  .tb-cell .v a{color:var(--text);}
+  .tb-cell .v a:hover{color:var(--accent);}
+  .titleblock-row.last .tb-cell{border-bottom:none;}
+
+  /* ---------- section shell ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .sec-num{font-family:'IBM Plex Mono', monospace; color:var(--accent-2); font-size:13px;}
+  h2{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:26px;}
+
+  /* ---------- about ---------- */
+  .about p{max-width:680px; color:var(--text); font-size:16px;}
+  .about p + p{margin-top:16px;}
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-2);
+    border:1px solid var(--line); padding:6px 12px;
+  }
+
+  /* ---------- services ---------- */
+  .services{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .service{background:var(--surface); padding:26px;}
+  .service .sv-num{font-family:'IBM Plex Mono', monospace; color:var(--accent); font-size:13px; margin-bottom:10px;}
+  .service h3{font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:600; margin-bottom:10px;}
+  .service p{color:var(--text-dim); font-size:14px;}
+
+  /* ---------- experience timeline ---------- */
+  .job{position:relative; padding-left:28px; border-left:1px solid var(--line); padding-bottom:38px;}
+  .job:last-child{padding-bottom:0;}
+  .job::before{
+    content:''; position:absolute; left:-5px; top:4px;
+    width:9px; height:9px; background:var(--accent); border-radius:1px;
+  }
+  .job-period{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-2); letter-spacing:.05em;}
+  .job h3{font-family:'Space Grotesk', sans-serif; font-size:19px; font-weight:600; margin-top:6px;}
+  .job .company{color:var(--text-dim); font-size:14px; margin-top:2px;}
+  .job ul{margin-top:12px; padding-left:18px; color:var(--text); font-size:14px;}
+  .job li{margin-top:6px;}
+  .job li::marker{color:var(--accent);}
+
+  /* ---------- certifications ---------- */
+  .certs{display:grid; grid-template-columns:1fr 1fr; gap:10px 40px;}
+  .cert{display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid var(--line-soft); font-size:14px;}
+  .cert .name{color:var(--text);}
+  .cert .yr{font-family:'IBM Plex Mono', monospace; color:var(--text-dim); font-size:12px; white-space:nowrap;}
+
+  /* ---------- contact ---------- */
+  .contact{border-bottom:none;}
+  .contact-box{
+    border:1px solid var(--line); background:var(--surface);
+    padding:44px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  .contact-box h2{margin-bottom:8px;}
+  .contact-box p{color:var(--text-dim); max-width:420px; font-size:14px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px;}
+  .contact-links a{color:var(--text);}
+  .contact-links a:hover{color:var(--accent);}
+
+  footer{padding:26px 0; text-align:center; color:var(--text-dim); font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.05em;}
+
+  @media (max-width:720px){
+    h1{font-size:38px;}
+    .titleblock-row{grid-template-columns:1fr 1fr;}
+    .services{grid-template-columns:1fr;}
+    .certs{grid-template-columns:1fr;}
+    .contact-box{padding:28px;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="id">MS · REV.2026</div>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Gestión de proyectos · CAPEX · PMI</div>
+    <h1>Marco Samamé</h1>
+    <p class="role">Ingeniero mecánico y Project Manager PMP. Dirijo proyectos de inversión y montaje industrial dentro de alcance, tiempo y costo — en pesca, construcción y telecomunicaciones.</p>
+
+    <div class="titleblock">
+      <div class="titleblock-row">
+        <div class="tb-cell"><div class="k">Rol</div><div class="v">Project Manager</div></div>
+        <div class="tb-cell"><div class="k">Certificación</div><div class="v">PMP</div></div>
+        <div class="tb-cell"><div class="k">Base</div><div class="v">Lima, Perú</div></div>
+        <div class="tb-cell"><div class="k">Disponibilidad</div><div class="v">Freelance / Full-time</div></div>
+      </div>
+      <div class="titleblock-row last">
+        <div class="tb-cell"><div class="k">Teléfono</div><div class="v"><a href="tel:+51947833476">+51 947 833 476</a></div></div>
+        <div class="tb-cell"><div class="k">Correo</div><div class="v"><a href="mailto:samamebecerra@hotmail.com">samamebecerra@hotmail.com</a></div></div>
+        <div class="tb-cell" style="grid-column: span 2;"><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/marcosb1/" target="_blank" rel="noopener">linkedin.com/in/marcosb1</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Sobre mí</h2></div>
+    <p>Más de 10 años liderando proyectos multidisciplinarios en sectores de construcción, telecomunicaciones y pesca. Especialista en la gestión del ciclo de vida completo de proyectos bajo estándares PMI, optimización de presupuestos y resolución de conflictos en entornos industriales.</p>
+    <p>Actualmente disponible para nuevos proyectos, tanto en modalidad de consultoría independiente como en posiciones a tiempo completo.</p>
+    <div class="tags">
+      <span class="tag">Project Manager</span>
+      <span class="tag">PMP</span>
+      <span class="tag">CAPEX</span>
+      <span class="tag">SAP ERP</span>
+      <span class="tag">Primavera P6</span>
+      <span class="tag">MS Project</span>
+      <span class="tag">Tekla Structures</span>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Servicios</h2></div>
+    <div class="services">
+      <div class="service">
+        <div class="sv-num">A</div>
+        <h3>Expedientes técnicos y control CAPEX</h3>
+        <p>Elaboración de expedientes técnicos y gestión presupuestal de proyectos de inversión, con seguimiento en SAP ERP.</p>
+      </div>
+      <div class="service">
+        <div class="sv-num">B</div>
+        <h3>Gestión de proyectos de montaje</h3>
+        <p>Dirección de proyectos de montaje metalmecánico — estructuras, naves industriales y equipos de izaje — bajo metodología PMI.</p>
+      </div>
+      <div class="service">
+        <div class="sv-num">C</div>
+        <h3>Licitaciones y negociación con proveedores</h3>
+        <p>Armado y dirección de procesos de licitación estratégica, administración de contratos y negociación de condiciones.</p>
+      </div>
+      <div class="service">
+        <div class="sv-num">D</div>
+        <h3>Diagnóstico y recuperación de proyectos</h3>
+        <p>Revisión de proyectos con desviaciones de costo o cronograma, y planes de acción para su recuperación.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Experiencia</h2></div>
+
+    <div class="job">
+      <div class="job-period mono">SEP 2024 — ACTUALIDAD</div>
+      <h3>Ingeniero de Proyectos</h3>
+      <div class="company">Pesquera Hayduk</div>
+      <ul>
+        <li>Incremento de capacidad operativa de planta en 13.6% mediante análisis de secadores.</li>
+        <li>Implementación de más de 40 proyectos, 100% de éxito del objetivo anual.</li>
+        <li>Gestión de portafolio CAPEX &gt; USD 1,000,000.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-period mono">MAR 2024 — JUL 2024</div>
+      <h3>Jefe de Proyecto</h3>
+      <div class="company">BH Ingenieros</div>
+      <ul>
+        <li>Implementación de nave industrial y equipos de izaje en minera Raura, 100% en presupuesto y plazo.</li>
+        <li>Incremento del margen de rentabilidad del proyecto en 8% (+USD 52,000).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-period mono">NOV 2022 — ENE 2024</div>
+      <h3>Project Manager</h3>
+      <div class="company">Viettel Perú SAC (Bitel)</div>
+      <ul>
+        <li>Ahorro de 10% en penalidad mediante negociación de entregas parciales con cliente gubernamental.</li>
+        <li>Implementación de más de 100 enlaces de conectividad a nivel nacional.</li>
+        <li>Gestión de portafolio de proyectos &gt; USD 3,000,000.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-period mono">ABR 2018 — NOV 2022</div>
+      <h3>Jefe de Proyectos y Operaciones</h3>
+      <div class="company">Fabricantes y Constructores S.R.L.</div>
+      <ul>
+        <li>Ahorro de USD 35,000 mediante negociación técnica con cliente.</li>
+        <li>Implementación de más de 10 naves industriales y 30 equipos de izaje.</li>
+        <li>Líder de proyecto del puente metálico Ollantaytambo – Aguas Calientes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certificaciones">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Certificaciones</h2></div>
+    <div class="certs">
+      <div class="cert"><span class="name">Project Management Professional (PMP) — PMI</span><span class="yr mono">Vigente</span></div>
+      <div class="cert"><span class="name">Maestría en Gerencia de Operaciones — U. Nacional de Trujillo</span><span class="yr mono">2023</span></div>
+      <div class="cert"><span class="name">Diplomado en Dirección de Proyectos (PMI) — PUCP</span><span class="yr mono">2019</span></div>
+      <div class="cert"><span class="name">Especialización en gestión de riesgos y contratos — Ingenium</span><span class="yr mono">2025</span></div>
+      <div class="cert"><span class="name">Discipline Agile Scrum Master — Proyectum</span><span class="yr mono">2023</span></div>
+      <div class="cert"><span class="name">Gestión de datos con Power Pivot — CIP</span><span class="yr mono">2023</span></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Contacto</h2></div>
+    <div class="contact-box">
+      <div>
+        <h2>Conversemos sobre tu proyecto</h2>
+        <p>Disponible para consultoría independiente o posiciones full-time en gestión de proyectos.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:samamebecerra@hotmail.com">samamebecerra@hotmail.com</a>
+        <a href="tel:+51947833476">+51 947 833 476</a>
+        <a href="https://www.linkedin.com/in/marcosb1/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>MARCO SAMAMÉ — LIMA, PERÚ</footer>
+</div>
+
+</body>
+</html>
